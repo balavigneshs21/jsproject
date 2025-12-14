@@ -1,0 +1,167 @@
+<!DOCTYPE Html>
+<html>
+
+<head>
+    <title>TodoList</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        
+        .main {
+            height: 100vh;
+            width: 100%;
+            background: radial-gradient(circle, rgba(230, 223, 223, 1) 0%, rgba(148, 187, 233, 1) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            height: 500px;
+            width: 500px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.65);
+            border-radius: 20px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            font-size: 25px;
+            gap: 20px;
+            box-shadow: 2px 2px 2px rgb(10, 4, 4);
+        }
+        
+        .inputs {
+            display: flex;
+            gap: 20px;
+        }
+        
+        #input {
+            height: 40px;
+            width: 200px;
+            border-radius: 10px;
+            background-color: red;
+            font-size: 20px;
+            padding: 10px;
+            color: black;
+        }
+        
+        #btn:hover {
+            background-color: grey;
+            font-weight: bolder;
+        }
+        
+        #input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        #input:hover {
+            outline: 0;
+        }
+        
+        #btn {
+            height: 40px;
+            width: 100px;
+            padding: 5px;
+            font-size: 20px;
+            border-radius: 10px;
+        }
+        
+        .head {
+            margin-top: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <div class="main">
+        <div class="container">
+            <div class="head">
+                <h2>TODO LIST</h2>
+            </div>
+            <div class="inputs">
+                <div><input type="text" id="input" placeholder="Enter your Activities"></div>
+                <div><input type="button" value="Add" id="btn"></div>
+            </div>
+            <div class="content"></div>
+
+        </div>
+    </div>
+    <script>
+        let input = document.querySelector("#input");
+        let button = document.querySelector("#btn");
+        let content = document.querySelector(".content");
+        let container = document.querySelector(".container");
+        button.addEventListener("click", todolist);
+        let array = [];
+        window.onload = () => {
+            array = JSON.parse(localStorage.getItem("activities")) || [];
+            array.forEach(element => {
+                createtodo(element)
+            });
+        }
+        input.addEventListener("keyup", press)
+
+        function press(event) {
+            if (event.key === "Enter") {
+                todolist();
+            }
+        }
+
+        function todolist() {
+            if (!isNaN(input.value) || input.value.trim() === "") {
+                alert("Please Enter the Activities");
+                input.value = "";
+                return;
+            }
+            array.push(input.value);
+            localStorage.setItem("activities", JSON.stringify(array));
+            createtodo(input.value);
+            input.value = "";
+        }
+
+        function createtodo(element) {
+            let para = document.createElement('p');
+            para.style.color = "red";
+            para.style.fontWeight = "bolder"
+            para.innerText = element;
+            content.appendChild(para);
+            para.addEventListener("click", lineup);
+
+            function lineup() {
+                para.style.textDecoration = "line-through";
+            }
+            para.addEventListener("dblclick", () => {
+                content.removeChild(para)
+                removetodo(element);
+            })
+        }
+
+        function removetodo(todo) {
+            let index = array.indexOf(todo);
+            if (index > -1) {
+                array.splice(index,
+                    1);
+            }
+            localStorage.setItem("activities", JSON.stringify(array));
+        }
+    </script>
+
+
+
+
+
+
+
+
+</body>
+
+</html>
